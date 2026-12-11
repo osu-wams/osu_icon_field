@@ -1,0 +1,6 @@
+osu_icon:
+  label: "OSU Icon"
+  description: "Field to store an OSU Icon"
+  weight: -40
+  libraries:
+    - osu_icon_field/osu-icon

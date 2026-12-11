@@ -1,21 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\osu_icon_field\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\FormatterBase;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
  * Plugin implementation of the 'osu_icon' formatter.
- *
- * @FieldFormatter(
- *   id = "osu_icon_formatter",
- *   label = @Translation("OSU Icon"),
- *   field_types = {
- *     "osu_icon"
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'osu_icon_formatter',
+  label: new TranslatableMarkup('OSU Icons'),
+  field_types: [
+    'osu_icon',
+  ]
+)]
 class OsuIconFormatter extends FormatterBase {
 
   /**
