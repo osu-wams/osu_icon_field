@@ -5,22 +5,23 @@
  * Module for integration of osu icons.
  */
 
+declare(strict_types=1);
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\osu_icon_field\Hook\OsuIconFieldHooks;
+
 /**
  * Implements hook_theme().
  */
+#[LegacyHook()]
 function osu_icon_field_theme() {
-  return [
-    'osu_icon_field_formatter' => [
-      'variables' => ['icon' => NULL, 'size' => NULL],
-      'template' => 'osu-icon-formatter',
-    ],
-  ];
+  Drupal::service(OsuIconFieldHooks::class)->theme();
 }
 
 /**
  * Implements hook_page_attachments().
  */
+#[LegacyHook()]
 function osu_icon_field_page_attachments(array &$page) {
-  // Attach library osu-iconpicker.
-  $page['#attached']['library'][] = 'osu_icon_field/osu-icon';
+  Drupal::service(OsuIconFieldHooks::class)->attacheLibraries($page);
 }

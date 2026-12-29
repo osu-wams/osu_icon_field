@@ -1,0 +1,6 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Drupal\osu_icon_field\Hook\OsuIconFieldHooks: {}
