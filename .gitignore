@@ -1,6 +1,7 @@
 /node_modules/
 /vendor/
 composer.lock
+.php-cs-fixer.cache
 # Ignore Apple Folder
 .DS_Store
 
